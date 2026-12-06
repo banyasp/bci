@@ -174,7 +174,7 @@ def main():
 
         for g in range(1, 10):
             z_trace = (down_by_game[g][s_idx] - mu) / sd
-            if lum_dict is not None:
+            if False:  # Disabled luminance/motion regression for deployment
                 z_trace = regress_out_luminance(z_trace, lum_dict[g])
             down_by_game[g][s_idx] = z_trace
 
