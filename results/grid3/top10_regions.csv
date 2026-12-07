@@ -1,0 +1,11 @@
+rank,region,hemisphere,network,anatomy,mni,association,peak_second,isc,folds_in_top10,fold_rank_range,folds_same_rank
+1,RH_Vis_12,right,Visual,Occipital Pole,"(19, -90, 21)",0.327,τ+5,0.52,9,1–2,8
+2,RH_Vis_3,right,Visual,Occipital Fusiform Gyrus,"(29, -68, -12)",0.318,τ+6,0.51,9,1–2,8
+3,LH_DorsAttn_FEF_1,left,Dorsal attention,Precentral Gyrus,"(-32, -4, 53)",0.302,τ+0,0.47,9,3–3,9
+4,RH_Vis_4,right,Visual,Lingual Gyrus,"(12, -64, -5)",0.286,τ+6,0.56,9,4–7,3
+5,LH_Vis_8,left,Visual,"Lateral Occipital Cortex, inferior division","(-47, -70, 10)",0.285,τ+2,0.47,9,4–8,4
+6,LH_Vis_11,left,Visual,"Lateral Occipital Cortex, inferior division","(-40, -85, 10)",0.285,τ+3,0.4,9,4–7,2
+7,LH_Vis_13,left,Visual,Occipital Pole,"(-8, -87, 27)",0.276,τ+6,0.4,9,4–10,1
+8,RH_Vis_9,right,Visual,Intracalcarine Cortex,"(8, -75, 8)",0.272,τ+6,0.51,6,5–11,1
+9,LH_Vis_1,left,Visual,Lingual Gyrus,"(-24, -53, -9)",0.272,τ+6,0.42,8,6–12,1
+10,LH_Vis_2,left,Visual,Occipital Fusiform Gyrus,"(-25, -77, -13)",0.269,τ+6,0.46,7,8–12,2
