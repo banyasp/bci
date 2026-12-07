@@ -19,7 +19,36 @@ STEP_S = 1
 GAME_LENGTHS = {1: 374, 2: 411, 3: 442, 4: 413, 5: 376, 6: 329, 7: 346, 8: 453, 9: 354}
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ALIGNMENT NOTE: background (all ALIGNMENT NOTE comments are review notes, not Dylan's)
+#
+# Every brain image file stores two things:
+#   1. a 3D grid of voxel values, indexed (i, j, k)
+#   2. an "affine": a 4x4 matrix that converts a voxel index (i, j, k) into a
+#      physical position (x, y, z) in millimetres
+#
+# The catch: millimetres relative to WHAT?
+#   - The atlas below is in MNI space. (0, 0, 0) is a fixed landmark in a
+#     standard brain, and the axes follow that brain. In MNI, (0, -100, 0) is
+#     always at the back of the brain (occipital pole).
+#   - The raw OpenNeuro scans are in SCANNER space. (0, 0, 0) is the centre of
+#     the magnet, and the axes follow the scanner. Where the brain sits depends
+#     on how each person happened to lie on the bed: higher or lower in the head
+#     coil, chin tucked or not.
+#
+# Real headers from this dataset (voxel -> mm, y/z part):
+#   sub-07: tilt ~16 degrees, origin offset (y, z) = (-61.8, -89.5) mm
+#   sub-15: tilt ~10 degrees, origin offset (y, z) = (-70.5, -54.0) mm
+#   The same voxel index lands at physical positions ~35 mm apart, with
+#   different tilts. Neither matches MNI.
+#
+# The registration step that would fix this is a per-subject transform that
+# moves each brain onto the standard brain (fMRIPrep computes it). That step
+# is missing here, which is how the mixing happens (see notes below).
+# ─────────────────────────────────────────────────────────────────────────────
 def build_combined_atlas():
+    # ALIGNMENT NOTE: these atlas maps are in MNI space (standard-brain mm).
+    # Nothing wrong in this function: it just merges cortical and subcortical labels.
     cort = datasets.fetch_atlas_harvard_oxford("cort-maxprob-thr25-2mm")
     sub = datasets.fetch_atlas_harvard_oxford("sub-maxprob-thr25-2mm")
     cort_img = cort.maps if hasattr(cort.maps, "get_fdata") else nib.load(cort.maps)
@@ -61,12 +90,34 @@ def download_with_retry(url, dst_path, retries=3):
 
 
 def fast_extract_rois(nii_path, atlas_mni_img, n_rois, cached_grids):
+    # ALIGNMENT NOTE: nii_path is a RAW scan (scanner space, see background note at top).
     img = nib.load(nii_path)
+    # ALIGNMENT NOTE: the cache key includes the scan's affine, i.e. this
+    # subject's head position. Each subject therefore gets their own atlas
+    # placement, which is why the error is different for every subject.
     grid_key = (img.shape[:3], tuple(np.round(img.affine.ravel(), 3)))
     if grid_key not in cached_grids:
         ref_3d = image.index_img(img, 0)
+        # ALIGNMENT NOTE: THIS IS THE LINE WHERE IT GOES WRONG.
+        # resample_to_img never looks at the brain images. It only does arithmetic
+        # with the two affines: for each scan voxel, "what mm position is this?
+        # which atlas label is at that same mm position?"
+        # That only gives the right answer if both images use the same mm system.
+        # Here the atlas mm are MNI and the scan mm are scanner, so each scan
+        # voxel picks up the label from whatever atlas region happens to sit at
+        # that number of mm. That's 19-42 mm off in the subjects tested, with
+        # some rotation too.
+        # Result in 4 test subjects: ~40% of atlas voxels land outside the brain,
+        # and the back of the atlas (occipital pole) falls past the scan's edge
+        # for sub-17 and sub-18, giving all-zero columns.
+        # Fix: run this on fMRIPrep's space-MNI152NLin2009cAsym output, which is
+        # already moved onto the standard brain, so the two mm systems match.
         atlas_res = image.resample_to_img(atlas_mni_img, ref_3d, interpolation="nearest")
         labels_flat = np.rint(atlas_res.get_fdata()).astype(np.int32).ravel()
+        # ALIGNMENT NOTE: roi_idx[r] = the scan voxels labelled as region r+1.
+        # Because of the shift above, these sets are the wrong voxels: the median
+        # region gets only ~19% of its voxels from its best-matching true region,
+        # and 55-62% from outside any brain region.
         roi_idx = [np.where(labels_flat == r)[0] for r in range(1, n_rois + 1)]
         cached_grids[grid_key] = roi_idx
 
@@ -77,12 +128,26 @@ def fast_extract_rois(nii_path, atlas_mni_img, n_rois, cached_grids):
 
     raw_ts = np.zeros((n_trs, n_rois), dtype=np.float64)
     for r, idx in enumerate(roi_idx):
+        # ALIGNMENT NOTE: if the region fell entirely outside the scan (idx is
+        # empty), the column stays all zeros. That's the zero occipital-pole
+        # column for sub-17 and sub-18.
         if len(idx) > 0:
+            # ALIGNMENT NOTE: THIS IS WHERE THE MIXING BECOMES PERMANENT.
+            # Averaging the (wrong) voxel set squashes signals from several true
+            # regions, plus non-brain voxels, into one number per second. The
+            # per-voxel detail is discarded, so the true region signals can't be
+            # recovered from raw_ts. The only fix is to re-extract from the
+            # voxel data with a correctly placed atlas.
             raw_ts[:, r] = flat_data[idx].mean(axis=0)
 
     del data, flat_data, img
     gc.collect()
 
+    # ALIGNMENT NOTE: also missing before this point is motion correction. The
+    # raw scans are not realigned volume-to-volume, so head movement shifts
+    # voxels between regions over time too. fMRIPrep handles this and also
+    # provides motion confounds you can pass to signal.clean(confounds=...).
+    # The cleaning itself (detrend, 0.01 Hz high-pass, z-score) is reasonable.
     clean_ts = signal.clean(raw_ts, detrend=True, standardize="zscore_sample", high_pass=0.01, t_r=TR)
     return clean_ts.astype(np.float32)
 
@@ -129,8 +194,12 @@ def main():
             ev_txt = requests.get(ev_url, timeout=15).text
             ev_df = pd.read_csv(io.StringIO(ev_txt), sep="\t")
 
+            # ALIGNMENT NOTE: this is the RAW BIDS scan (scanner space, no motion
+            # correction). OpenNeuro has no preprocessed/MNI version of ds003338
+            # (derivatives/ is empty), so these files are used as-is. Everything
+            # else in main() (cutting games by events.tsv, window features) is fine.
             nii_path = os.path.join(TMP_DIR, f"sub-{sub}_run-0{run}_bold.nii.gz")
-            nii_url = f"{S3_BASE}/sub-{sub}/ses-01/func/sub-{sub}_ses-01_task-view_run-0{run}_bold.nii.gz"
+            nii_url =f"{S3_BASE}/sub-{sub}/ses-01/func/sub-{sub}_ses-01_task-view_run-0{run}_bold.nii.gz"
             print(f"  run-0{run}:")
             download_with_retry(nii_url, nii_path)
 
