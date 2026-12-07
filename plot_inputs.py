@@ -14,7 +14,9 @@ PROC_DIR = os.path.join("data", "processed")
 LABEL_DIR = os.path.join("data", "labels")
 OUT_DIR = "figures"
 PUPIL_HZ = 20
-BAD_SUBJECT = 0          # index of subject "1": mostly missing, excluded from the mean
+BAD_IDS = {"1"}          # subject "1" (older arrays only): mostly missing, excluded from the mean
+IDS = [str(x) for x in np.load(os.path.join("data", "processed", "subject_ids.npy"))]
+BAD_SUBJECT = IDS.index("1") if "1" in IDS else None
 
 TEXT = "#191919"
 TEXT_2 = "#666666"
@@ -100,7 +102,8 @@ def make_figure(name, suptitle, ylabel, xlabel, get_data, label_file, x_scale):
 
     fig.suptitle(suptitle, x=0.05, ha="left", fontsize=15, color=TEXT, y=0.975)
     fig.text(0.05, 0.935,
-             "Gray: each of the 16 subjects  ·  Blue: average of 15 subjects (subject 1 excluded, mostly missing)  "
+             f"Gray: each of the {len(IDS)} subjects  ·  Blue: average of {len(IDS) - (BAD_SUBJECT is not None)} subjects"
+             f"{' (subject 1 excluded, mostly missing)' if BAD_SUBJECT is not None else ''}  "
              "·  Red: target label (shaded above, strip below)",
              fontsize=10, color=TEXT_2)
     path = os.path.join(OUT_DIR, f"{name}.png")
@@ -111,7 +114,7 @@ def make_figure(name, suptitle, ylabel, xlabel, get_data, label_file, x_scale):
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    make_figure("pupil", "Pupil trace per game (20 Hz, z-scored, luminance regressed)",
+    make_figure("pupil", "Pupil trace per game (20 Hz, z-scored per subject, no luminance regression)",
                 "Pupil (z)", "Time (s)  ·  red strip = labels_game (event second)",
                 lambda g: np.load(os.path.join(PROC_DIR, f"pupil_game{g}.npy")),
                 "labels_game{g}.npy", PUPIL_HZ)

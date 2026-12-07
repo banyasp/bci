@@ -1,0 +1,396 @@
+{
+ "main": {
+  "pupil only (unconstrained)": {
+   "config": "logreg-pupil_a0r4__logreg-top_schaefer215_k1_a0r6",
+   "family": "pupil",
+   "target": "all_gauss",
+   "rule": "1se",
+   "val_ap": 0.1979571636674862,
+   "test_ap": 0.20106469009319844,
+   "stability": 1.0,
+   "modal": [
+    "null",
+    1e-06
+   ],
+   "sites": "eye tracker only"
+  },
+  "pupil only": {
+   "config": "logreg-pupil_a0r4__logreg-top_schaefer215_k1_a0r6",
+   "family": "pupil",
+   "target": "all_gauss",
+   "rule": "1se",
+   "val_ap": 0.1979571636674862,
+   "test_ap": 0.20106469009319844,
+   "prec_r50": 0.1975199291408326,
+   "fp_r50": 3.330066160254839,
+   "stability": 1.0,
+   "modal": [
+    "null",
+    1e-06
+   ],
+   "locked_test_ap": 0.20106469009319844,
+   "sites": "eye tracker only"
+  },
+  "fMRI only (unconstrained)": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "fmri",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.2742497222543031,
+   "test_ap": 0.2628587176740857,
+   "stability": 0.6666666666666666,
+   "modal": [
+    "5",
+    0.1
+   ],
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "fMRI only": {
+   "config": "mlp-pupil_a0r4__mlp-yeo17_a0r6",
+   "family": "fmri",
+   "target": "all_gauss",
+   "rule": "best_locked",
+   "val_ap": 0.23602629953547444,
+   "test_ap": 0.2574500811945211,
+   "prec_r50": 0.241574479032673,
+   "fp_r50": 3.6118598382749325,
+   "stability": 0.8888888888888888,
+   "modal": [
+    "null",
+    0.001
+   ],
+   "locked_test_ap": 0.2574500811945211,
+   "sites": "17 networks"
+  },
+  "pupil + fMRI (unconstrained)": {
+   "config": "logreg-pupil_a2r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "late",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.3204893786696024,
+   "test_ap": 0.29531417835917484,
+   "stability": 0.2222222222222222,
+   "modal": [
+    [
+     "null",
+     1e-05
+    ],
+    [
+     "5",
+     0.1
+    ],
+    0.25
+   ],
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "pupil + fMRI": {
+   "config": "logreg-pupil_a2r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "late",
+   "target": "main_gauss",
+   "rule": "1se",
+   "val_ap": 0.2834597861922982,
+   "test_ap": 0.2816517448522721,
+   "prec_r50": 0.26581895246745385,
+   "fp_r50": 2.9710855182553293,
+   "stability": 1.0,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "1",
+     1e-07
+    ],
+    0.5
+   ],
+   "locked_test_ap": 0.2816517448522721,
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "overall (unconstrained)": {
+   "config": "logreg-pupil_a2r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "late",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.3204893786696024,
+   "test_ap": 0.29531417835917484,
+   "stability": 0.2222222222222222,
+   "modal": [
+    [
+     "null",
+     1e-05
+    ],
+    [
+     "5",
+     0.1
+    ],
+    0.25
+   ],
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "overall": {
+   "config": "logreg-pupil_a2r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "late",
+   "target": "main_gauss",
+   "rule": "1se",
+   "val_ap": 0.2834597861922982,
+   "test_ap": 0.2816517448522721,
+   "prec_r50": 0.26581895246745385,
+   "fp_r50": 2.9710855182553293,
+   "stability": 1.0,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "1",
+     1e-07
+    ],
+    0.5
+   ],
+   "locked_test_ap": 0.2816517448522721,
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "lightweight (unconstrained)": {
+   "config": "logreg-pupil_a2r4__logreg-top_schaefer215_k3-5-10-20_a0r6",
+   "family": "late",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.29060036896036423,
+   "test_ap": 0.2863093502904772,
+   "stability": 0.1111111111111111,
+   "modal": [
+    [
+     "null",
+     0.0001
+    ],
+    [
+     "20",
+     0.001
+    ],
+    0.5
+   ],
+   "sites": "top-k regions (k chosen per fold)"
+  },
+  "lightweight": {
+   "config": "logreg-pupil_a0r4__logreg-top_schaefer215_k5_a0r6",
+   "family": "late",
+   "target": "main_gauss",
+   "rule": "1se",
+   "val_ap": 0.2372021386873387,
+   "test_ap": 0.2500198726476842,
+   "prec_r50": 0.22552631578947369,
+   "fp_r50": 3.6057338887527566,
+   "stability": 0.8888888888888888,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "5",
+     1e-07
+    ],
+    0.5
+   ],
+   "locked_test_ap": 0.24686413017746633,
+   "sites": "top-k regions (k chosen per fold)"
+  },
+  "random": {
+   "test_ap": 0.0905080382717833,
+   "prec_r50": 0.08989831493149528,
+   "fp_r50": 17.85934819897084
+  }
+ },
+ "all": {
+  "pupil only (unconstrained)": {
+   "config": "svm_rbf-pupil_a0r4__svm_rbf-ho69_a0r6",
+   "family": "pupil",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.6459632258139227,
+   "test_ap": 0.6529058583211361,
+   "stability": 0.6666666666666666,
+   "modal": [
+    "null",
+    1.0
+   ],
+   "sites": "eye tracker only"
+  },
+  "pupil only": {
+   "config": "mlp-pupil_a0r4__mlp-ho69_a0r6",
+   "family": "pupil",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.6454366232808392,
+   "test_ap": 0.6520893990540971,
+   "prec_r50": 0.7044623262618873,
+   "fp_r50": 1.9799068855672628,
+   "stability": 1.0,
+   "modal": [
+    "null",
+    0.001
+   ],
+   "locked_test_ap": 0.6520893990540971,
+   "sites": "eye tracker only"
+  },
+  "fMRI only (unconstrained)": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "fmri",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.9221676620406059,
+   "test_ap": 0.9241261327333047,
+   "stability": 1.0,
+   "modal": [
+    "5",
+    0.1
+   ],
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "fMRI only": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "fmri",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.9221676620406059,
+   "test_ap": 0.9241261327333047,
+   "prec_r50": 0.9657939996178101,
+   "fp_r50": 0.21930899289389855,
+   "stability": 1.0,
+   "modal": [
+    "5",
+    0.1
+   ],
+   "locked_test_ap": 0.9241261327333047,
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "pupil + fMRI (unconstrained)": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "late",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.9221676620406059,
+   "test_ap": 0.9241261327333047,
+   "stability": 1.0,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "5",
+     0.1
+    ],
+    0.0
+   ],
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "pupil + fMRI": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "late",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.9221676620406059,
+   "test_ap": 0.9241261327333047,
+   "prec_r50": 0.9657939996178101,
+   "fp_r50": 0.21930899289389855,
+   "stability": 1.0,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "5",
+     0.1
+    ],
+    0.0
+   ],
+   "locked_test_ap": 0.9241261327333047,
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "overall (unconstrained)": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "fmri",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.9221676620406059,
+   "test_ap": 0.9241261327333047,
+   "stability": 1.0,
+   "modal": [
+    "5",
+    0.1
+   ],
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "overall": {
+   "config": "logreg-pupil_a0r4__logreg-corrca_gm12_K1-2-3-5_a0r6",
+   "family": "fmri",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.9221676620406059,
+   "test_ap": 0.9241261327333047,
+   "prec_r50": 0.9657939996178101,
+   "fp_r50": 0.21930899289389855,
+   "stability": 1.0,
+   "modal": [
+    "5",
+    0.1
+   ],
+   "locked_test_ap": 0.9241261327333047,
+   "sites": "whole grey matter (938 cubes)"
+  },
+  "lightweight (unconstrained)": {
+   "config": "logreg-pupil_a0r4__logreg-top_schaefer215_k3-5-10-20_a0r6",
+   "family": "late",
+   "target": "all_gauss",
+   "rule": "best",
+   "val_ap": 0.8714797940291694,
+   "test_ap": 0.8732083116004579,
+   "stability": 0.7777777777777778,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "20",
+     0.1
+    ],
+    0.25
+   ],
+   "sites": "top-k regions (k chosen per fold)"
+  },
+  "lightweight": {
+   "config": "logreg-pupil_a0r4__logreg-top_schaefer215_k3-5-10-20_a0r6",
+   "family": "late",
+   "target": "all_flat",
+   "rule": "locked",
+   "val_ap": 0.8600049401281263,
+   "test_ap": 0.8626718608883641,
+   "prec_r50": 0.8954755309325947,
+   "fp_r50": 0.6934574859103161,
+   "stability": 0.8888888888888888,
+   "modal": [
+    [
+     "null",
+     1e-06
+    ],
+    [
+     "20",
+     0.001
+    ],
+    0.25
+   ],
+   "locked_test_ap": 0.8653322742527491,
+   "sites": "top-k regions (k chosen per fold)"
+  },
+  "random": {
+   "test_ap": 0.4832871148151264,
+   "prec_r50": 0.48194180633274863,
+   "fp_r50": 7.437637833864249
+  }
+ }
+}
