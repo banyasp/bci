@@ -59,7 +59,7 @@ row(yP, [
     (0, "Pupil area\n(EyeLink,\n1000 Hz)"),
     (1, "Interpolate\nover blinks\n(±75 ms pad)"),
     (2, "Low-pass\n(4 Hz),\nto 20 Hz"),
-    (3, "Normalize;\nremove\nbrightness"),
+    (3, "z-score per\nviewer (all\n9 games)"),
     (4, "Window\n[τ, τ+4] s"),
     (5, "Classifier\n→ percentile\n$P_\\mathrm{pupil}$"),
 ], PUPIL)
